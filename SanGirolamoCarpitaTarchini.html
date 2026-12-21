@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+
+<html lang="it">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>San Girolamo nello studio | Esplora il dipinto</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+
+  --bg: #561B12;
+
+  --panel: #71382B;
+
+  --text: #F6F0E4;
+
+  --accent: #E4BD91;
+
+  --border: #9A6B55;
+
+}
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  padding: 30px 18px;
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-family: 'Open Sans', sans-serif;
+
+}
+
+header {
+
+  text-align: center;
+
+  margin-bottom: 30px;
+
+}
+
+header h1 {
+
+  font-family: 'Noto Serif', serif;
+
+  font-size: 32px;
+
+  font-weight: 600;
+
+  margin: 8px 0;
+
+}
+
+.subtitle {
+
+  color: #D9B99A;
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+
+}
+
+main {
+
+  max-width: 1150px;
+
+  margin: auto;
+
+}
+
+.explorer {
+
+  display: grid;
+
+  grid-template-columns: 1.2fr 0.8fr;
+
+  gap: 25px;
+
+  align-items: start;
+
+}
+
+/* IMMAGINE */
+
+.painting {
+
+  position: relative;
+
+  width: 100%;
+
+  background: #32100b;
+
+  border: 1px solid var(--border);
+
+}
+
+.painting img {
+
+  display: block;
+
+  width: 100%;
+
+  height: auto;
+
+}
+
+.hotspot {
+
+  position: absolute;
+
+  transform: translate(-50%, -50%);
+
+  width: 25px;
+
+  height: 25px;
+
+  border-radius: 50%;
+
+  border: 1px solid var(--text);
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-size: 10px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+
+  box-shadow: 0 2px 6px #0008;
+
+}
+
+.hotspot:hover,
+
+.hotspot.active {
+
+  background: var(--accent);
+
+  color: #35140e;
+
+  transform: translate(-50%, -50%) scale(1.15);
+
+}
+
+/* SCHEDA INFORMATIVA */
+
+.info {
+
+  background: var(--panel);
+
+  border: 1px solid var(--border);
+
+  padding: 22px;
+
+  border-radius: 5px;
+
+  position: sticky;
+
+  top: 20px;
+
+}
+
+.category {
+
+  color: var(--accent);
+
+  font-size: 10px;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+}
+
+.info h2 {
+
+  font-family: 'Noto Serif', serif;
+
+  font-size: 24px;
+
+  margin: 8px 0 20px;
+
+}
+
+.info h4 {
+
+  color: var(--accent);
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  margin: 18px 0 5px;
+
+}
+
+.info p {
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+  margin: 0;
+
+}
+
+.navigation {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-top: 22px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid var(--border);
+
+}
+
+.navigation button {
+
+  background: transparent;
+
+  color: var(--text);
+
+  border: 1px solid var(--accent);
+
+  padding: 7px 12px;
+
+  cursor: pointer;
+
+  border-radius: 3px;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+}
+
+.navigation button:hover {
+
+  background: var(--accent);
+
+  color: var(--bg);
+
+}
+
+/* ELENCO ELEMENTI */
+
+.element-list {
+
+  margin-top: 30px;
+
+}
+
+.element-list h3 {
+
+  font-family: 'Noto Serif', serif;
+
+  font-size: 18px;
+
+  font-weight: 400;
+
+  margin-bottom: 12px;
+
+}
+
+.buttons {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+}
+
+.buttons button {
+
+  background: transparent;
+
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  padding: 6px 9px;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  border-radius: 3px;
+
+}
+
+.buttons button:hover,
+
+.buttons button.active {
+
+  background: var(--accent);
+
+  color: var(--bg);
+
+  border-color: var(--accent);
+
+}
+
+footer {
+
+  text-align: center;
+
+  margin-top: 35px;
+
+  font-size: 11px;
+
+  color: #D9B99A;
+
+}
+
+footer a {
+
+  color: var(--accent);
+
+}
+
+@media (max-width: 750px) {
+
+  body {
+
+    padding: 22px 13px;
+
+  }
+
+  header h1 {
+
+    font-size: 25px;
+
+  }
+
+  .explorer {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .info {
+
+    position: static;
+
+  }
+
+  .hotspot {
+
+    width: 22px;
+
+    height: 22px;
+
+    font-size: 9px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="subtitle">ANTONELLO DA MESSINA</div>
+
+  <h1>San Girolamo nello studio</h1>
+
+  <p>Esplora il dipinto!
+  
+  </p>
+
+</header>
+
+<main>
+
+<div class="explorer">
+
+  <div class="painting">
+
+    <img
+
+      src="https://www.nationalgallery.org.uk/server.iip?IIIF=%2Ffronts%2FN-1418-00-000069-FS-PYR.tif%2Ffull%2F%211200%2C1200%2F0%2Fdefault.jpg"
+
+      alt="San Girolamo nello studio di Antonello da Messina"
+
+    >
+
+    <!-- PUNTI INTERATTIVI -->
+
+    <button class="hotspot active" style="left:49%;top:38%" data-id="0">1</button>
+
+    <button class="hotspot" style="left:69%;top:73%" data-id="1">2</button>
+
+    <button class="hotspot" style="left:22%;top:89%" data-id="2">3</button>
+
+    <button class="hotspot" style="left:37%;top:89%" data-id="3">4</button>
+
+    <button class="hotspot" style="left:51%;top:28%" data-id="4">5</button>
+
+    <button class="hotspot" style="left:49%;top:17%" data-id="5">6</button>
+
+    <button class="hotspot" style="left:49%;top:47%" data-id="6">7</button>
+
+    <button class="hotspot" style="left:50%;top:6%" data-id="7">8</button>
+
+    <button class="hotspot" style="left:79%;top:28%" data-id="8">9</button>
+
+    <button class="hotspot" style="left:66%;top:39%" data-id="9">10</button>
+
+    <button class="hotspot" style="left:66%;top:26%" data-id="10">11</button>
+
+    <button class="hotspot" style="left:51%;top:96%" data-id="11">12</button>
+
+    <button class="hotspot" style="left:49%;top:81%" data-id="12">13</button>
+
+  </div>
+
+  <!-- PANNELLO INFORMATIVO -->
+
+  <section class="info">
+
+    <div class="category" id="category">Figura centrale · 1</div>
+
+    <h2 id="title">San Girolamo</h2>
+
+    <h4>Descrizione</h4>
+
+    <p id="description"></p>
+
+    <h4>Significato iconografico</h4>
+
+    <p id="meaning"></p>
+
+    <h4>Funzione nella scena</h4>
+
+    <p id="role"></p>
+
+    <div class="navigation">
+
+      <button id="prev">← Indietro</button>
+
+      <span id="counter">1 / 13</span>
+
+      <button id="next">Avanti →</button>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- ELENCO DEI DETTAGLI -->
+
+<section class="element-list">
+
+  <h3>Esplora per nome</h3>
+
+  <div class="buttons" id="buttons"></div>
+
+</section>
+
+</main>
+
+<footer>
+
+  Fonte:
+
+  <a href="https://www.nationalgallery.org.uk/paintings/antonello-da-messina-saint-jerome-in-his-study" target="_blank">
+
+    National Gallery, Londra
+
+  </a>
+
+</footer>
+
+<script>
+
+const elements = [
+
+{
+
+name: "San Girolamo",
+
+category: "Figura centrale",
+
+description: "San Girolamo è seduto nel suo studio, intento a leggere e studiare. Fu un importante studioso cristiano e tradusse la Bibbia dal greco al latino.",
+
+meaning: "Rappresenta la sapienza, la cultura religiosa e la ricerca della verità attraverso lo studio.",
+
+role: "È il protagonista dell'opera e il centro visivo della composizione."
+
+},
+
+{
+
+name: "Il leone",
+
+category: "Animale",
+
+description: "Il leone è il compagno tradizionale di San Girolamo. La leggenda racconta che il santo lo aiutò togliendogli una spina dalla zampa.",
+
+meaning: "È simbolo di fedeltà e riconoscenza.",
+
+role: "Cammina nella navata della chiesa, richiamando la leggenda del santo."
+
+},
+
+{
+
+name: "Il pavone",
+
+category: "Animale",
+
+description: "È uno degli uccelli collocati sulla soglia in primo piano.",
+
+meaning: "Nella simbologia cristiana medievale rappresenta l'immortalità e la vita eterna.",
+
+role: "È posto sul confine tra il mondo dello spettatore e quello del dipinto."
+
+},
+
+{
+
+name: "La pernice",
+
+category: "Animale",
+
+description: "È raffigurata vicino al pavone.",
+
+meaning: "Simboleggia la verità. Secondo una credenza dell'epoca, riconosceva sempre il richiamo della propria madre.",
+
+role: "Insieme al pavone, sembra custodire simbolicamente la soglia."
+
+},
+
+{
+
+name: "I libri",
+
+category: "Oggetti dello studio",
+
+description: "Sono presenti libri aperti e chiusi, distribuiti sul leggio e sugli scaffali.",
+
+meaning: "Rappresentano la conoscenza, la cultura e lo studio delle Sacre Scritture.",
+
+role: "Sono gli strumenti fondamentali del lavoro intellettuale del santo."
+
+},
+
+{
+
+name: "Il crocifisso",
+
+category: "Oggetto religioso",
+
+description: "Un piccolo crocifisso è appeso sopra la zona della scrivania.",
+
+meaning: "Richiama la fede cristiana e ricorda che lo studio è anche una pratica spirituale.",
+
+role: "Sovrasta il luogo di studio e ne sottolinea il significato religioso."
+
+},
+
+{
+
+name: "La cathedra",
+
+category: "Arredo",
+
+description: "È la sedia arrotondata sulla quale siede il santo.",
+
+meaning: "La cathedra era un sedile riservato a figure ecclesiastiche di alto rango.",
+
+role: "Sottolinea l'autorevolezza e il prestigio di San Girolamo."
+
+},
+
+{
+
+name: "L'architettura",
+
+category: "Spazio architettonico",
+
+description: "Lo spazio presenta archi, colonne sottili e una volta alta.",
+
+meaning: "La struttura gotica e monumentale richiama la solennità di una cattedrale o di un monastero.",
+
+role: "Inquadra lo studio e crea profondità nella composizione."
+
+},
+
+{
+
+name: "Le finestre",
+
+category: "Paesaggio",
+
+description: "Dalle finestre si intravede un paesaggio luminoso e naturale.",
+
+meaning: "Il paesaggio contrasta con lo spazio raccolto e silenzioso dello studio.",
+
+role: "Aumenta la profondità e introduce luce nella scena."
+
+},
+
+{
+
+name: "Gli scaffali",
+
+category: "Arredi",
+
+description: "Gli scaffali sono integrati nella struttura dello studio e ospitano numerosi oggetti.",
+
+meaning: "Evocano la ricchezza del sapere e la dimensione quotidiana della ricerca.",
+
+role: "Custodiscono i libri e gli oggetti personali del santo."
+
+},
+
+{
+
+name: "Il vaso e il recipiente",
+
+category: "Oggetti",
+
+description: "Sono piccoli oggetti disposti sugli scaffali.",
+
+meaning: "Non hanno un significato simbolico certo: dimostrano soprattutto la capacità di Antonello di rappresentare materiali e superfici differenti.",
+
+role: "Arricchiscono la natura morta dello studio."
+
+},
+
+{
+
+name: "Il pavimento",
+
+category: "Prospettiva",
+
+description: "È formato da piastrelle geometriche e colorate.",
+
+meaning: "Le linee prospettiche guidano lo sguardo e rendono credibile la profondità dello spazio.",
+
+role: "Collega visivamente i diversi piani della composizione."
+
+},
+
+{
+
+name: "La soglia",
+
+category: "Composizione",
+
+description: "È il parapetto che separa lo spettatore dallo spazio rialzato dello studio.",
+
+meaning: "Può essere interpretata come un confine tra il mondo reale e quello dipinto.",
+
+role: "Invita a osservare lo studio, mantenendo lo spettatore all'esterno."
+
+}
+
+];
+
+let current = 0;
+
+const title = document.getElementById("title");
+
+const category = document.getElementById("category");
+
+const description = document.getElementById("description");
+
+const meaning = document.getElementById("meaning");
+
+const role = document.getElementById("role");
+
+const counter = document.getElementById("counter");
+
+function showElement(index) {
+
+  current = (index + elements.length) % elements.length;
+
+  const item = elements[current];
+
+  title.textContent = item.name;
+
+  category.textContent = item.category + " · " + (current + 1);
+
+  description.textContent = item.description;
+
+  meaning.textContent = item.meaning;
+
+  role.textContent = item.role;
+
+  counter.textContent = (current + 1) + " / " + elements.length;
+
+  document.querySelectorAll(".hotspot").forEach(button => {
+
+    button.classList.toggle(
+
+      "active",
+
+      Number(button.dataset.id) === current
+
+    );
+
+  });
+
+  document.querySelectorAll(".buttons button").forEach(button => {
+
+    button.classList.toggle(
+
+      "active",
+
+      Number(button.dataset.id) === current
+
+    );
+
+  });
+
+}
+
+// PUNTI SULL'IMMAGINE
+
+document.querySelectorAll(".hotspot").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    showElement(Number(button.dataset.id));
+
+  });
+
+});
+
+// BOTTONI CON I NOMI
+
+const buttonsContainer = document.getElementById("buttons");
+
+elements.forEach((element, index) => {
+
+  const button = document.createElement("button");
+
+  button.textContent = (index + 1) + ". " + element.name;
+
+  button.dataset.id = index;
+
+  button.addEventListener("click", () => {
+
+    showElement(index);
+
+  });
+
+  buttonsContainer.appendChild(button);
+
+});
+
+// NAVIGAZIONE
+
+document.getElementById("prev").addEventListener("click", () => {
+
+  showElement(current - 1);
+
+});
+
+document.getElementById("next").addEventListener("click", () => {
+
+  showElement(current + 1);
+
+});
+
+// ELEMENTO INIZIALE
+
+showElement(0);
+
+</script>
+
+</body>
+
+</html>
+
